@@ -1,24 +1,26 @@
-import type { Metadata } from "next";
-import Script from "next/script";
-import { BlogHeroSection } from "@/components/sections/blog/BlogHeroSection";
+import type { Metadata } from "next"
+
+import { PageHero } from "@/components/blocks"
+import { SoroBlog } from "@/components/soro-blog"
 
 export const metadata: Metadata = {
-  title: "Blog — Astana POS",
+  title: "Blog",
   description:
-    "Tips, guides and updates to help Malaysian SME owners run a smarter business with Astana POS.",
-};
+    "Practical guides on selling, stock, payments and customers for small businesses in Malaysia.",
+}
 
 export default function BlogPage() {
   return (
-    <main id="main">
-      <BlogHeroSection />
-      <section className="mx-auto w-full max-w-[1280px] px-6 pb-24 md:px-10">
-        <div id="soro-blog" />
-      </section>
-      <Script
-        src="https://app.trysoro.com/api/embed/dccafc0a-6c4a-4847-b54e-82e36f95e6a0"
-        strategy="afterInteractive"
+    <>
+      <PageHero
+        title="Notes on running a shop."
+        lead="Selling, stock, payments and customers, for small businesses in Malaysia."
       />
-    </main>
-  );
+      <section className="sec">
+        <div className="wrap" style={{ minHeight: 480 }}>
+          <SoroBlog />
+        </div>
+      </section>
+    </>
+  )
 }
