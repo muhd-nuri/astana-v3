@@ -4,7 +4,7 @@ import { Instrument_Sans } from "next/font/google"
 import "./globals.css"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { siteUrl } from "@/lib/links"
+import { isLiveSite, siteUrl } from "@/lib/links"
 
 const instrument = Instrument_Sans({
   subsets: ["latin"],
@@ -13,6 +13,7 @@ const instrument = Instrument_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  robots: isLiveSite ? undefined : { index: false, follow: false },
   title: {
     default:
       "Astana POS: selling, stock, staff and reports for shops in Malaysia",

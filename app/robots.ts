@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next"
 
-import { siteUrl } from "@/lib/links"
+import { isLiveSite, siteUrl } from "@/lib/links"
 
 export default function robots(): MetadataRoute.Robots {
+  // A test site stays readable, so that search engines can see its "noindex".
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: isLiveSite ? `${siteUrl}/sitemap.xml` : undefined,
   }
 }

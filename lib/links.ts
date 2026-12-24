@@ -45,6 +45,9 @@ export const mcbiz = "https://mcbiz.astanabiz.com/"
 export const town = "https://town.astanabiz.com/"
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://astanabiz.com"
+
+/** On any other address (a test site) search engines are asked to stay away. */
+export const isLiveSite = siteUrl === "https://astanabiz.com"
 export const soroBlog =
   "https://app.trysoro.com/api/embed/dccafc0a-6c4a-4847-b54e-82e36f95e6a0"
 
