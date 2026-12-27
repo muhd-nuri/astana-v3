@@ -10,6 +10,7 @@ import sora from "@/public/images/customers/sora.webp"
 import pattu from "@/public/images/customers/pattu.webp"
 import aniSup from "@/public/images/customers/ani-sup.webp"
 import kawPi from "@/public/images/customers/kaw-pi.webp"
+import artGallery from "@/public/images/customers/art-gallery.webp"
 import jbr from "@/public/images/customers/jbr.webp"
 import mateema from "@/public/images/customers/mateema.webp"
 import elrah from "@/public/images/customers/elrah.webp"
@@ -20,16 +21,16 @@ import legacy from "@/public/images/customers/legacy.webp"
 import puncakGayo from "@/public/images/customers/puncak-gayo.webp"
 import spakita from "@/public/images/customers/spakita.webp"
 import pmb from "@/public/images/customers/pmb.webp"
+import aminuddinBaki from "@/public/images/customers/aminuddin-baki.webp"
+import koperasiYik from "@/public/images/customers/koperasi-yik.webp"
+
+export type Customer = { name: string; logo: StaticImageData; width: number }
 
 /**
  * Customers named in the MCBIZ Catalog 2026, page "10,000+ stores".
  * `width` is the size each logo is shown at, so wide and tall marks look equally large.
  */
-export const customers: {
-  name: string
-  logo: StaticImageData
-  width: number
-}[][] = [
+export const customers: Customer[][] = [
   [
     { name: "Wanjo", logo: wanjo, width: 150 },
     { name: "Hannan Medispa", logo: hannan, width: 109 },
@@ -41,6 +42,11 @@ export const customers: {
     { name: "Pattu Vastram", logo: pattu, width: 83 },
     { name: "Ani Sup Utara", logo: aniSup, width: 150 },
     { name: "Kaw-Pi", logo: kawPi, width: 93 },
+    {
+      name: "Balai Seni Negara, National Art Gallery",
+      logo: artGallery,
+      width: 93,
+    },
   ],
   [
     { name: "JBR Bundle", logo: jbr, width: 113 },
@@ -53,5 +59,11 @@ export const customers: {
     { name: "Puncak Gayo Arabica Coffee", logo: puncakGayo, width: 93 },
     { name: "Spakita Refleksologi", logo: spakita, width: 123 },
     { name: "PMB", logo: pmb, width: 127 },
+    { name: "Institut Aminuddin Baki", logo: aminuddinBaki, width: 93 },
+    {
+      name: "Koperasi Yayasan Islam Kelantan Berhad",
+      logo: koperasiYik,
+      width: 94,
+    },
   ],
 ]
