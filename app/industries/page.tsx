@@ -52,7 +52,7 @@ export default function IndustriesPage() {
             text="Boutiques, pharmacies, mini markets, grocers, pet shops and dealers."
             points={[
               "Barcode scanning and labels you print yourself",
-              "Stock, suppliers, purchase orders and expiry dates, from Standard",
+              "Inventory, suppliers, purchase orders and expiry dates, from Standard",
               "Price levels for agents and dealers, from Standard",
               "Transfers between outlets, from Standard",
             ]}

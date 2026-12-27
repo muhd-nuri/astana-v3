@@ -15,7 +15,7 @@ export const plans: {
     month: 0,
     year: 0,
     points: [
-      "Tills, staff and outlets without limit",
+      "Customer database, tills, staff and outlets without limit",
       "E-invoice and QR ordering",
       "Basic reports, 30 days of history",
       "1 printer, 3 payment types",
@@ -29,7 +29,9 @@ export const plans: {
     year: 490,
     points: [
       "Everything in Lite",
-      "Stock, suppliers and bookings",
+      "Unlimited sales history",
+      "Inventory, suppliers and bookings",
+      "Pick-up numbers",
       "Timesheets, commission, customer credit",
       "Excel and PDF export",
     ],
@@ -43,7 +45,10 @@ export const plans: {
     points: [
       "Everything in Standard",
       "Loyalty points, tiers and vouchers",
-      "Stock counts, recipes, custom roles",
+      "Scheduled menus and recipes",
+      "Unlimited printers",
+      "Manager override and custom roles",
+      "Inventory counts",
       "The full report set",
     ],
     cta: "Choose Pro",
@@ -83,14 +88,14 @@ export const comparison: {
       ["Kitchen display", false, true, true],
       ["Customer display", false, true, true],
       ["Scheduled menus", false, false, true],
-      ["Override", false, false, true],
+      ["Manager override", false, false, true],
       ["Price levels on labels", false, false, true],
     ],
   },
   {
     group: "Growth",
     rows: [
-      ["Customer list", "Unlimited", "Unlimited", "Unlimited"],
+      ["Customer database", "Unlimited", "Unlimited", "Unlimited"],
       ["Discounts", true, true, true],
       ["Inventory", false, true, true],
       ["Loyalty points and tiers", false, false, true],

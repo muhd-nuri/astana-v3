@@ -6,7 +6,7 @@ import { SoroBlog } from "@/components/soro-blog"
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Practical guides on selling, stock, payments and customers for small businesses in Malaysia.",
+    "Practical guides on selling, inventory, payments and customers for small businesses in Malaysia.",
 }
 
 export default function BlogPage() {
@@ -14,7 +14,7 @@ export default function BlogPage() {
     <>
       <PageHero
         title="Notes on running a shop."
-        lead="Selling, stock, payments and customers, for small businesses in Malaysia."
+        lead="Selling, inventory, payments and customers, for small businesses in Malaysia."
       />
       <section className="sec">
         <div className="wrap" style={{ minHeight: 480 }}>

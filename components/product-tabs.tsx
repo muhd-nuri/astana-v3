@@ -87,10 +87,10 @@ const tabs: {
     ],
   },
   {
-    label: "Stock",
+    label: "Inventory",
     icon: "box",
     photo: "stockroom",
-    text: "Prices, photos, stock and suppliers in one list. Change it once for every till.",
+    text: "Prices, photos, inventory and suppliers in one list. Change it once for every till.",
     plan: "Suppliers from Standard",
     steps: [
       {

@@ -38,7 +38,7 @@ const everyday: { title: string; icon: IconName; items: string[] }[] = [
     title: "In the store room",
     icon: "box",
     items: [
-      "Low stock and reordering",
+      "Low inventory and reordering",
       "Suppliers and purchase orders",
       "Price labels",
       "Price changes in bulk",
@@ -281,7 +281,7 @@ export default function HomePage() {
           <div>
             <h2>Know how the day went, without asking around.</h2>
             <p className="lead">
-              Sales, profit, staff and stock for every outlet, open in your
+              Sales, profit, staff and inventory for every outlet, open in your
               browser.
             </p>
           </div>
@@ -309,7 +309,7 @@ export default function HomePage() {
                 <h3>Shops</h3>
                 <p>
                   Boutiques, pharmacies, mini markets, pet shops. Barcodes,
-                  labels, stock and suppliers.
+                  labels, inventory and suppliers.
                 </p>
               </div>
             </Link>

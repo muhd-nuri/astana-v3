@@ -12,7 +12,7 @@ import { mcbiz, signUp } from "@/lib/links"
 export const metadata: Metadata = {
   title: "Features",
   description:
-    "Tables, split bills, QR ordering, kitchen display, stock, timesheets, loyalty, reports, SST and LHDN e-invoice. See each part of Astana POS and which plan has it.",
+    "Tables, split bills, QR ordering, kitchen display, inventory, timesheets, loyalty, reports, SST and LHDN e-invoice. See each part of Astana POS and which plan has it.",
   alternates: { canonical: "/features" },
 }
 
@@ -21,7 +21,7 @@ const jumps = [
   ["QR ordering", "qr"],
   ["Kitchen and queue", "kitchen"],
   ["Back office", "office"],
-  ["Stock", "stock"],
+  ["Inventory", "inventory"],
   ["Staff", "staff"],
   ["Customers", "customers"],
   ["Tax and e-invoice", "tax"],
@@ -219,13 +219,13 @@ export default function FeaturesPage() {
         </div>
       </section>
 
-      <section className="sec pale jumped" id="stock">
+      <section className="sec pale jumped" id="inventory">
         <div className="wrap">
           <Pair
             flip
-            title="Stock that explains itself"
+            title="Inventory that explains itself"
             text="What is on the shelf, what is running low and what is about to expire."
-            plan="Standard and Pro. Recipes and stock counts with Pro"
+            plan="Standard and Pro. Recipes and inventory counts with Pro"
             points={[
               "Purchase orders, goods received and supplier invoices",
               "Transfers between outlets",
@@ -308,7 +308,7 @@ export default function FeaturesPage() {
           <Pair
             title="Customers who come back"
             text="Every visit, the usual order and that note about no peanuts, on the till when they walk in."
-            plan="Customer list on every plan"
+            plan="Customer database on every plan"
             points={[
               "Bookings by table or by staff, with deposits, from Standard",
               "Customer credit for people who pay later, from Standard",
