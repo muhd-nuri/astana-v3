@@ -72,7 +72,7 @@ import stockroomPhoto from "@/public/images/photos/stockroom.jpg"
 import streetPhoto from "@/public/images/photos/street.jpg"
 import tableQrPhoto from "@/public/images/photos/table-qr.jpg"
 import tableSetPhoto from "@/public/images/photos/table-set.jpg"
-import wokPhoto from "@/public/images/photos/wok.jpg"
+import laksaPhoto from "@/public/images/photos/laksa.jpg"
 import barberPhoto from "@/public/images/photos/barber.jpg"
 import baristasPhoto from "@/public/images/photos/baristas.jpg"
 import boutiquePhoto from "@/public/images/photos/boutique.jpg"
@@ -82,7 +82,7 @@ import grocerPhoto from "@/public/images/photos/grocer.jpg"
 import homeShopPhoto from "@/public/images/photos/home-shop.jpg"
 import kitchenPhoto from "@/public/images/photos/kitchen.jpg"
 import openingUpPhoto from "@/public/images/photos/opening-up.jpg"
-import potteryPhoto from "@/public/images/photos/pottery.jpg"
+import wholeShopPhoto from "@/public/images/photos/whole-shop.jpg"
 import salonPhoto from "@/public/images/photos/salon.jpg"
 import laptopFrame from "@/public/images/frames/laptop.webp"
 import phoneFrame from "@/public/images/frames/phone.webp"
@@ -167,7 +167,7 @@ export const photos = {
   street: streetPhoto,
   tableQr: tableQrPhoto,
   tableSet: tableSetPhoto,
-  wok: wokPhoto,
+  laksa: laksaPhoto,
   barber: barberPhoto,
   baristas: baristasPhoto,
   boutique: boutiquePhoto,
@@ -177,7 +177,7 @@ export const photos = {
   homeShop: homeShopPhoto,
   kitchen: kitchenPhoto,
   openingUp: openingUpPhoto,
-  pottery: potteryPhoto,
+  wholeShop: wholeShopPhoto,
   salon: salonPhoto,
 }
 

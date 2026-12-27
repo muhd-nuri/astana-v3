@@ -121,7 +121,7 @@ export default function HomePage() {
           <Image
             className="hero-narrow"
             src={photos.heroTillPhone}
-            alt=""
+            alt="Astana POS running on an MCBIZ till, with a cash drawer, a scanner and a receipt printer"
             sizes="(max-width: 1000px) 100vw, 1px"
             preload
           />
@@ -328,7 +328,7 @@ export default function HomePage() {
             <Link href="/industries#food">
               <Image
                 className="bg"
-                src={photos.wok}
+                src={photos.laksa}
                 alt=""
                 sizes="(max-width: 1000px) 100vw, 600px"
               />

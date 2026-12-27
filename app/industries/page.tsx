@@ -112,7 +112,7 @@ export default function IndustriesPage() {
               <Image
                 className="bg"
                 src={photos.kitchen}
-                alt="Two cooks plate nasi lemak in a busy kitchen"
+                alt="A cook in food-safe gloves plates nasi lemak with tongs"
                 sizes={photoSizes}
                 style={{ objectPosition: "72% 50%" }}
               />

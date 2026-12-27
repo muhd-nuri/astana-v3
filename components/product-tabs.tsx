@@ -4,6 +4,7 @@ import { Tabs } from "radix-ui"
 
 import { Icon, type IconName } from "@/components/icon"
 import { ScreenDemo, type DemoStep } from "@/components/screen-demo"
+import { TabRow } from "@/components/tab-row"
 import { photos, screens } from "@/lib/images"
 
 const tabs: {
@@ -174,14 +175,14 @@ const tabs: {
 export function ProductTabs() {
   return (
     <Tabs.Root defaultValue="Sell">
-      <Tabs.List className="tabs" aria-label="Choose a part of Astana POS">
+      <TabRow label="Choose a part of Astana POS">
         {tabs.map((tab) => (
           <Tabs.Trigger key={tab.label} value={tab.label}>
             <Icon name={tab.icon} />
             {tab.label}
           </Tabs.Trigger>
         ))}
-      </Tabs.List>
+      </TabRow>
       {tabs.map((tab) => (
         <Tabs.Content key={tab.label} value={tab.label}>
           <ScreenDemo

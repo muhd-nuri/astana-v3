@@ -1,13 +1,16 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Dialog, Popover } from "radix-ui"
+import { usePathname } from "next/navigation"
+import { Popover } from "radix-ui"
 
 import { Cta } from "@/components/cta"
 import { Icon, type IconName } from "@/components/icon"
+import { LiquidGlass } from "@/components/liquid-glass"
 import { brand, photos, screens } from "@/lib/images"
+import { useHeaderTone } from "@/lib/header-tone"
 import { logIn, mcbiz, signUp, town } from "@/lib/links"
 
 const pages = [
@@ -71,74 +74,113 @@ function Products() {
   )
 }
 
-function MobileMenu() {
+export function SiteHeader() {
+  const header = useRef<HTMLElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
+  const pathname = usePathname()
   const close = () => setOpen(false)
+
+  useHeaderTone(header, pathname)
+
+  // While the menu is open the page behind it can't scroll or take focus.
+  useEffect(() => {
+    if (!open) return
+    const behind = document.querySelectorAll<HTMLElement>("main, footer")
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      setOpen(false)
+      toggle.current?.focus()
+    }
+    const wide = window.matchMedia("(min-width: 1181px)")
+    const onWide = () => setOpen(false)
+    behind.forEach((element) => (element.inert = true))
+    document.documentElement.classList.add("menu-open")
+    document.addEventListener("keydown", onKey)
+    wide.addEventListener("change", onWide)
+    return () => {
+      behind.forEach((element) => (element.inert = false))
+      document.documentElement.classList.remove("menu-open")
+      document.removeEventListener("keydown", onKey)
+      wide.removeEventListener("change", onWide)
+    }
+  }, [open])
+
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Trigger className="mob" aria-label="Open menu">
-        <Icon name="menu" size={24} weight={2} />
-      </Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Overlay className="sheet-shade" />
-        <Dialog.Content className="sheet" aria-describedby={undefined}>
-          <div className="sheet-top">
-            <Dialog.Title>Menu</Dialog.Title>
-            <Dialog.Close aria-label="Close menu">
-              <Icon name="close" size={24} weight={2} />
-            </Dialog.Close>
-          </div>
-          <nav aria-label="Main">
+    <header
+      className="nav"
+      data-open={open || undefined}
+      data-tone="light"
+      ref={header}
+    >
+      <div className="nav-shade" aria-hidden="true" onClick={close} />
+      <div className="wrap navin">
+        <LiquidGlass />
+        <div className="nav-row">
+          <Link
+            className="logo"
+            href="/"
+            aria-label="Astana POS, home"
+            onClick={close}
+          >
+            <Image src={brand.astanaPos} alt="" sizes="180px" preload />
+            <Image src={brand.astanaPosWhite} alt="" sizes="180px" preload />
+          </Link>
+          <nav className="links" aria-label="Main">
+            <Products />
             {pages.map((page) => (
-              <Link key={page.href} href={page.href} onClick={close}>
+              <Link key={page.href} href={page.href}>
                 {page.label}
               </Link>
             ))}
-            <a href={mcbiz} target="_blank" rel="noopener">
-              MCBIZ hardware <Icon name="out" size={18} />
-            </a>
-            <a href={town} target="_blank" rel="noopener">
-              Astana Town <Icon name="out" size={18} />
-            </a>
-            <a href={logIn}>Log in</a>
           </nav>
-          <ul className="sheet-soon">
-            {soon.map((item) => (
-              <li key={item.label}>
-                {item.label} <em className="soon">Coming soon</em>
-              </li>
-            ))}
-          </ul>
-          <Cta href={signUp()}>Start free</Cta>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
-  )
-}
-
-export function SiteHeader() {
-  return (
-    <header className="nav">
-      <div className="wrap navin">
-        <Link className="logo" href="/" aria-label="Astana POS, home">
-          <Image src={brand.astanaPosWhite} alt="" sizes="180px" preload />
-        </Link>
-        <nav className="links" aria-label="Main">
-          <Products />
-          {pages.map((page) => (
-            <Link key={page.href} href={page.href}>
-              {page.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="navcta">
-          <a className="login" href={logIn}>
-            Log in
-          </a>
-          <Cta href={signUp()} look="small">
-            Start free
-          </Cta>
-          <MobileMenu />
+          <div className="navcta">
+            <a className="login" href={logIn}>
+              Log in
+            </a>
+            <Cta href={signUp()} look="small">
+              Start free
+            </Cta>
+          </div>
+          <button
+            type="button"
+            className="mob"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="menu"
+            ref={toggle}
+            onClick={() => setOpen(!open)}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+        {/* The header itself grows into the menu, so there is no second sheet. */}
+        <div className="menu" id="menu" inert={!open}>
+          <div className="menu-in">
+            <nav aria-label="Menu">
+              {pages.map((page) => (
+                <Link key={page.href} href={page.href} onClick={close}>
+                  {page.label}
+                </Link>
+              ))}
+              <a href={mcbiz} target="_blank" rel="noopener">
+                MCBIZ hardware <Icon name="out" size={18} />
+              </a>
+              <a href={town} target="_blank" rel="noopener">
+                Astana Town <Icon name="out" size={18} />
+              </a>
+              <a href={logIn}>Log in</a>
+            </nav>
+            <ul className="menu-soon">
+              {soon.map((item) => (
+                <li key={item.label}>
+                  {item.label} <em className="soon">Coming soon</em>
+                </li>
+              ))}
+            </ul>
+            <Cta href={signUp()}>Start free</Cta>
+          </div>
         </div>
       </div>
     </header>

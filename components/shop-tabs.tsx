@@ -3,6 +3,7 @@
 import { Tabs } from "radix-ui"
 
 import { Device } from "@/components/device"
+import { TabRow } from "@/components/tab-row"
 import { screens } from "@/lib/images"
 
 const shops = [
@@ -46,13 +47,13 @@ const shops = [
 export function ShopTabs() {
   return (
     <Tabs.Root defaultValue={shops[0].label}>
-      <Tabs.List className="tabs" aria-label="Choose a type of shop">
+      <TabRow label="Choose a type of shop">
         {shops.map((shop) => (
           <Tabs.Trigger key={shop.label} value={shop.label}>
             {shop.label}
           </Tabs.Trigger>
         ))}
-      </Tabs.List>
+      </TabRow>
       {shops.map((shop) => (
         <Tabs.Content key={shop.label} value={shop.label}>
           <div className="stage stage-plain">

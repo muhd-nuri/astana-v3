@@ -37,7 +37,8 @@ export default function FeaturesPage() {
       <PageHero
         title="Everything the shop needs, and where to find it."
         lead="Each part of Astana POS, with the plan it comes in."
-        photo={photos.pottery}
+        photo={photos.wholeShop}
+        position="72% 40%"
       >
         <Cta href={signUp()}>Start free</Cta>
         <Cta href="/pricing" look="glass">
