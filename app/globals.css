@@ -646,6 +646,75 @@
     max-width: 40ch;
   }
 
+  /* Customer logos, drifting in two rows */
+  .logos {
+    padding-block: 56px 64px;
+    overflow: hidden;
+  }
+  .logos-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+  }
+  .logos h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .logos button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #eef2ef;
+  }
+  .logos-row {
+    display: flex;
+    width: max-content;
+    animation: drift 70s linear infinite;
+  }
+  .logos-row + .logos-row {
+    margin-top: 18px;
+    animation-direction: reverse;
+    animation-duration: 80s;
+  }
+  .logos[data-paused] .logos-row,
+  .logos-row:hover {
+    animation-play-state: paused;
+  }
+  .logos ul {
+    display: flex;
+    flex: none;
+  }
+  .logos li {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 206px;
+    height: 110px;
+  }
+  .logos img {
+    max-width: none;
+    height: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logos-row {
+      width: auto;
+      animation: none;
+    }
+    .logos ul {
+      flex: 1;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .logos button,
+    .logos ul[aria-hidden] {
+      display: none;
+    }
+  }
+
   /* Other pages' top */
   .phero {
     position: relative;
@@ -1842,6 +1911,16 @@
     .phero-plain {
       min-height: 0;
     }
+    .logos {
+      padding-block: 36px 48px;
+    }
+    .logos li {
+      width: 164px;
+      height: 96px;
+    }
+    .logos li img {
+      scale: 0.84;
+    }
     .tabs {
       flex-wrap: nowrap;
       gap: 6px;
@@ -1966,6 +2045,11 @@
   }
 }
 
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
 @keyframes drop-in {
   from {
     opacity: 0;

@@ -3,6 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { EndCta } from "@/components/blocks"
+import { CustomerLogos } from "@/components/customer-logos"
 import { Cta } from "@/components/cta"
 import { Device } from "@/components/device"
 import { Icon, type IconName } from "@/components/icon"
@@ -144,7 +145,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="sec">
+      <CustomerLogos />
+
+      <section className="sec sec-join">
         <div className="wrap">
           <h2>From the counter to the office.</h2>
           <ProductTabs />
