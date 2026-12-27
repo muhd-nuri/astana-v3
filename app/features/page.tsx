@@ -115,7 +115,13 @@ export default function FeaturesPage() {
             A QR on each table, or a link for pick-up. There is no app to
             install, and it is free on every plan.
           </p>
-          <div className="phones">
+          {/* On a phone this row scrolls sideways, so the keyboard must reach it. */}
+          <div
+            className="phones"
+            role="group"
+            aria-label="Three steps of ordering by phone"
+            tabIndex={0}
+          >
             <figure>
               <Device
                 kind="phone"

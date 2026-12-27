@@ -1531,6 +1531,7 @@
 }
 #soro-blog .soro-blog-card {
   display: block;
+  padding: 0;
   background: none;
   border: 0;
   border-radius: 0;
@@ -1566,4 +1567,10 @@
 #soro-blog .soro-blog-card-date {
   font-size: 14px;
   color: var(--color-mut);
+}
+#soro-blog .soro-blog-article-content a {
+  color: var(--color-green);
+}
+#soro-blog .soro-blog-article-image {
+  border-radius: 22px;
 }

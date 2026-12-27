@@ -5,7 +5,7 @@ import { Cta } from "@/components/cta"
 import { Device } from "@/components/device"
 import { Pair } from "@/components/pair"
 import { photos, screens } from "@/lib/images"
-import { oldHub, whatsapp } from "@/lib/links"
+import { appIsLive, oldHub, whatsapp } from "@/lib/links"
 
 export const metadata: Metadata = {
   title: "Moving from the old Astana POS",
@@ -44,7 +44,9 @@ export default function MovingPage() {
               "New screens for the till and the back office",
               "Three plans, with Lite at RM0",
               "Prices per outlet, however many tills you use",
-              "Sign up, pay and change your plan by yourself",
+              appIsLive
+                ? "Sign up, pay and change your plan by yourself"
+                : "Start on Lite, and move up only if you need to",
             ]}
           >
             <Device
