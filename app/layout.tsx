@@ -15,12 +15,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   robots: isLiveSite ? undefined : { index: false, follow: false },
   title: {
-    default:
-      "Astana POS: selling, stock, staff and reports for shops in Malaysia",
+    default: "Free POS that doesn’t limit your growth | Astana POS",
     template: "%s | Astana POS",
   },
   description:
-    "A till for Android tablets and phones, a web back office and QR ordering, for shops, services and food businesses in Malaysia. Free to start.",
+    "With unlimited staff accounts, a customer database, and direct online ordering — everything you need to handle busy shifts, bring buyers back, and boost sales.",
   openGraph: {
     type: "website",
     siteName: "Astana POS",

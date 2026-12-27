@@ -1,8 +1,9 @@
+import Image from "next/image"
 import type { Metadata } from "next"
 
 import { EndCta, PageHero } from "@/components/blocks"
 import { Cta } from "@/components/cta"
-import { Crop, Device } from "@/components/device"
+import { Device } from "@/components/device"
 import { Icon } from "@/components/icon"
 import { Pair } from "@/components/pair"
 import { photos, screens } from "@/lib/images"
@@ -254,15 +255,11 @@ export default function FeaturesPage() {
                 </p>
                 <span className="plan">Standard and Pro</span>
               </div>
-              <Crop
-                className="peek"
-                screen={screens.officeRosters}
-                alt="Weekly roster with rostered hours and labour cost"
-                x={0.19}
-                y={0.21}
-                width={0.8}
-                ratio={1.75}
-                sizes="960px"
+              <Image
+                className="flush-card"
+                src={screens.cardRosters}
+                alt="Weekly roster with hours and cost for each person"
+                sizes="(max-width: 1000px) 90vw, 600px"
               />
             </div>
             <div className="c6 pale-card">
@@ -276,15 +273,11 @@ export default function FeaturesPage() {
                   Every plan. Your own roles with Pro
                 </span>
               </div>
-              <Crop
-                className="peek"
-                screen={screens.officeRoles}
-                alt="Permissions for owner, manager, cashier, waiter and bookkeeper"
-                x={0.19}
-                y={0.18}
-                width={0.8}
-                ratio={1.75}
-                sizes="960px"
+              <Image
+                className="flush-card"
+                src={screens.cardRoles}
+                alt="What the owner, manager, cashier, waiter, kitchen and bookkeeper can do"
+                sizes="(max-width: 1000px) 90vw, 600px"
               />
             </div>
             <div className="c4 fact pale-card">

@@ -42,14 +42,14 @@ function Products() {
               <span>Till, back office, QR ordering</span>
             </Link>
             <a href={mcbiz} target="_blank" rel="noopener">
-              <Image src={photos.grocer} alt="" sizes="230px" />
+              <Image src={photos.mcbiz} alt="" sizes="230px" />
               <b>
                 MCBIZ hardware <Icon name="out" size={15} weight={2} />
               </b>
               <span>Tills, printers, cash drawers</span>
             </a>
             <a href={town} target="_blank" rel="noopener">
-              <Image src={photos.friends} alt="" sizes="230px" />
+              <Image src={photos.kopitiam} alt="" sizes="230px" />
               <b>
                 Astana Town <Icon name="out" size={15} weight={2} />
               </b>

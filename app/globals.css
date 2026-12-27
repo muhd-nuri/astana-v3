@@ -13,7 +13,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 24px;
+    scroll-padding-top: 112px;
   }
   body {
     overflow-x: clip;
@@ -216,8 +216,8 @@
 
   /* Header */
   .nav {
-    position: absolute;
-    inset: 20px 0 auto;
+    position: fixed;
+    inset: 16px 0 auto;
     z-index: 20;
     color: #fff;
   }
@@ -228,9 +228,11 @@
     min-height: 72px;
     padding: 0 12px 0 24px;
     border-radius: 99px;
-    background: rgb(16 24 20 / 0.42);
+    background: rgb(16 32 26 / 0.88);
     backdrop-filter: blur(22px) saturate(1.4);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.14),
+      0 12px 32px -12px rgb(5 20 12 / 0.4);
   }
   .logo {
     flex: none;
@@ -456,42 +458,40 @@
     height: auto;
   }
 
-  /* Homepage top */
+  /* Homepage top. The photo keeps its left side empty for the words. */
   .hero {
     position: relative;
     display: grid;
     align-items: center;
-    min-height: 860px;
+    min-height: min(61vw, 1300px);
     overflow: hidden;
-    color: #fff;
-    background: #1d211c;
+    background: #e3e1da;
   }
-  .hero .shade {
-    background:
-      linear-gradient(
-        90deg,
-        rgb(12 18 14 / 0.8),
-        rgb(12 18 14 / 0.5) 42%,
-        rgb(12 18 14 / 0) 85%
-      ),
-      linear-gradient(0deg, rgb(12 18 14 / 0.35), rgb(12 18 14 / 0) 40%);
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-wide {
+    object-position: 100% 90%;
+  }
+  .hero-narrow {
+    display: none;
   }
   .hero .wrap {
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-    gap: 40px;
-    align-items: center;
-    padding-top: 110px;
+    padding-block: 110px 170px;
   }
   .hero-text {
     display: grid;
-    gap: 26px;
+    gap: 24px;
     justify-items: start;
+    max-width: 43%;
   }
-  .hero .dv {
-    margin-right: -110px;
-    filter: drop-shadow(0 40px 50px rgb(0 0 0 / 0.45));
+  .hero h1 {
+    font-size: clamp(40px, 5vw, 74px);
+  }
+  .hero .lead {
+    max-width: 40ch;
   }
 
   /* Other pages' top */
@@ -597,6 +597,126 @@
     margin-left: 160px;
     top: 16%;
   }
+  /* A demo: plain screens that a round cursor taps through */
+  .demo {
+    container-type: size;
+  }
+  .demo-screen {
+    --h: 86cqh;
+    --w: min(100cqw - 32px, var(--h) * var(--ratio));
+    --pan: calc(var(--h) * var(--ratio));
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: var(--w);
+    height: var(--h);
+    overflow: hidden;
+    border-radius: 18px;
+    background: #e9eeeb;
+    box-shadow: 0 30px 60px -10px rgb(0 0 0 / 0.45);
+  }
+  /* On a phone the screen is wider than its card, so it slides to follow the cursor. */
+  .demo-pan {
+    position: absolute;
+    inset-block: 0;
+    width: var(--pan);
+    transform: translateX(
+      clamp(
+        var(--w) - var(--pan),
+        var(--w) / 2 - var(--focus) * var(--pan),
+        0px
+      )
+    );
+    transition: transform 0.95s cubic-bezier(0.5, 0.05, 0.2, 1);
+  }
+  .demo-pan img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .demo-pan img.is-on {
+    z-index: 1;
+    opacity: 1;
+  }
+  .demo-row {
+    --gap: 20px;
+    --w: min(82cqh * 0.4875, (100cqw - 120px) / 4);
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: flex;
+    gap: var(--gap);
+    width: calc(var(--count) * var(--w) + (var(--count) - 1) * var(--gap));
+    height: calc(var(--w) / 0.4875);
+  }
+  .demo-row img {
+    flex: none;
+    width: var(--w);
+    height: 100%;
+    border-radius: 24px;
+    box-shadow: 0 24px 44px -8px rgb(0 0 0 / 0.42);
+    transition:
+      transform 0.5s,
+      filter 0.5s;
+  }
+  .demo-row img:not(.is-on) {
+    filter: brightness(0.93);
+  }
+  .demo-row img.is-on {
+    transform: translateY(-10px);
+  }
+  .demo-cursor {
+    position: absolute;
+    left: calc(var(--x) * 100%);
+    top: calc(var(--y) * 100%);
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
+    border-radius: 50%;
+    background: rgb(60 66 63 / 0.38);
+    border: 2px solid rgb(255 255 255 / 0.85);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.32);
+    backdrop-filter: blur(3px);
+    pointer-events: none;
+    transition:
+      left 0.95s cubic-bezier(0.5, 0.05, 0.2, 1),
+      top 0.95s cubic-bezier(0.5, 0.05, 0.2, 1),
+      scale 0.18s;
+  }
+  .demo-row .demo-cursor {
+    left: calc(var(--at) * (var(--w) + var(--gap)) + var(--x) * var(--w));
+  }
+  .demo-cursor.is-tapping {
+    scale: 0.72;
+  }
+  .demo-cursor.is-tapping::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 3px solid var(--color-green);
+    animation: demo-tap 0.38s ease-out both;
+  }
+  .demo-toggle {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #fff;
+    background: rgb(16 32 26 / 0.72);
+    backdrop-filter: blur(12px);
+  }
   .cap {
     display: flex;
     justify-content: space-between;
@@ -673,30 +793,51 @@
   .hl .dk .plan {
     color: #74dda1;
   }
-  .hl .peek {
-    flex: none;
-    width: 128%;
-    margin: auto 0 0 36px;
-    border-radius: 16px 0 0 0;
-    box-shadow: 0 0 0 1px #dde5e0;
+  /* A whole card from the product, resting on a blurred photo */
+  .hl .float {
+    position: relative;
+    display: grid;
+    flex: 1 1 auto;
+    place-items: center;
+    margin: 28px 14px 14px;
+    padding: 30px;
+    overflow: hidden;
+    border-radius: 18px;
   }
-  .hl .tx + .peek {
-    margin-top: 30px;
+  .float .bg {
+    filter: blur(14px);
+    transform: scale(1.12);
+  }
+  .float-card {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 22px 44px -10px rgb(0 0 0 / 0.38);
+  }
+  .hl .flush-card {
+    width: calc(100% - 28px);
+    height: auto;
+    margin: 28px 14px 14px;
+    border-radius: 16px;
+  }
+  .hl .pale-card .flush-card {
+    box-shadow: 0 14px 34px -14px rgb(20 50 35 / 0.3);
+  }
+  .points-card {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
   }
   .hl .c5 .tx,
   .hl .c6 .tx,
   .hl .c7 .tx {
     flex: 1 0 auto;
   }
-  .hl .kitchen {
-    height: 300px;
-    margin: 26px -26% 0 36px;
-    overflow: hidden;
-  }
   .hl .card-pic {
     padding: 18px 18px 28px;
   }
-  .hl .card-pic > :not(.crop) {
+  .hl .card-pic > :not(.points-card) {
     margin-inline: 14px;
   }
   .hl .card-pic h3 {
@@ -720,16 +861,8 @@
     font-size: 30px;
     line-height: 1.15;
   }
-  .qr .dv {
-    position: absolute;
-    top: 46px;
-    right: 176px;
-    width: 236px;
-    filter: drop-shadow(0 26px 30px rgb(0 0 0 / 0.5));
-  }
-  .qr .dv + .dv {
-    top: 132px;
-    right: -34px;
+  .qr .bg {
+    object-position: 78% 100%;
   }
 
   /* One sentence over a photo */
@@ -906,7 +1039,7 @@
   }
   .compare thead th {
     position: sticky;
-    top: 0;
+    top: 88px;
     z-index: 1;
     padding: 18px 12px;
     background: #fff;
@@ -1077,9 +1210,6 @@
 
   /* Jump links on the Features page */
   .jump {
-    position: sticky;
-    top: 0;
-    z-index: 10;
     background: rgb(255 255 255 / 0.92);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid #e3e9e5;
@@ -1102,7 +1232,7 @@
     background: #e6eee9;
   }
   .jumped {
-    scroll-margin-top: 64px;
+    scroll-margin-top: 24px;
   }
 
   /* Numbered steps, only where the order matters */
@@ -1339,7 +1469,6 @@
     }
   }
   @media (max-width: 1000px) {
-    .hero .wrap,
     .say .wrap,
     .all,
     .pr,
@@ -1351,10 +1480,27 @@
     .faq-grid {
       grid-template-columns: minmax(0, 1fr);
     }
-    .hero .wrap {
-      padding-block: 130px 60px;
+    .hero {
+      min-height: 0;
     }
-    .hero .dv,
+    .hero .wrap {
+      padding-block: 118px 28px;
+    }
+    .hero-text {
+      max-width: 620px;
+    }
+    .hero-photo {
+      position: static;
+      order: 1;
+    }
+    .hero-wide {
+      display: none;
+    }
+    .hero-narrow {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
     .say .dv {
       margin-right: -30%;
     }
@@ -1402,7 +1548,6 @@
     .btns .btn {
       width: 100%;
     }
-    .hero .shade,
     .phero .shade {
       background: rgb(12 18 14 / 0.66);
     }
@@ -1455,22 +1600,35 @@
       white-space: normal;
     }
     .hl .qr {
-      min-height: 780px;
+      min-height: 620px;
     }
-    .qr .dv {
-      width: 200px;
-      right: 132px;
-      top: 270px;
+    .qr .shade {
+      background: linear-gradient(
+        180deg,
+        rgb(12 18 14 / 0.9),
+        rgb(12 18 14 / 0.05) 70%
+      );
     }
-    .qr .dv + .dv {
-      right: -24px;
-      top: 340px;
+    .hl .float {
+      margin: 22px 10px 10px;
+      padding: 18px 14px;
+    }
+    .demo.stage {
+      height: 500px;
+    }
+    .demo-row {
+      --w: 200px;
+      --gap: 16px;
+      left: 50cqw;
+      right: auto;
+      margin-inline: 0;
+      transform: translateX(
+        calc(var(--on) * -1 * (var(--w) + var(--gap)) - var(--w) / 2)
+      );
+      transition: transform 0.7s cubic-bezier(0.5, 0.05, 0.2, 1);
     }
     .hl .tx {
       padding: 26px 24px 0;
-    }
-    .hl .peek {
-      margin-left: 24px;
     }
     .toggle button {
       padding: 0 12px;
@@ -1516,6 +1674,16 @@
     .legal a {
       margin: 0 22px 0 0;
     }
+  }
+}
+
+@keyframes demo-tap {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.1);
   }
 }
 
@@ -1573,4 +1741,11 @@
 }
 #soro-blog .soro-blog-article-image {
   border-radius: 22px;
+}
+
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .hero .btn {
+    height: 46px;
+    font-size: 15px;
+  }
 }

@@ -60,10 +60,9 @@ export default function AboutPage() {
             <a href={mcbiz} target="_blank" rel="noopener">
               <Image
                 className="bg"
-                src={photos.grocer}
+                src={photos.mcbiz}
                 alt=""
                 sizes="(max-width: 1000px) 100vw, 410px"
-                style={{ objectPosition: "50% 20%" }}
               />
               <div>
                 <h3>MCBIZ</h3>
@@ -109,10 +108,9 @@ export default function AboutPage() {
             <div className="pair-photo">
               <Image
                 className="bg"
-                src={photos.boutique}
+                src={photos.partner}
                 alt=""
                 sizes="(max-width: 1000px) 100vw, 720px"
-                style={{ objectPosition: "56% 40%" }}
               />
             </div>
           </div>

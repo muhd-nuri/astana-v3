@@ -46,7 +46,7 @@ export function PageHero({
 export function EndCta({
   title = "Ready when you are.",
   text = "Create an account, add what you sell, and open the till on an Android tablet or phone.",
-  photo = photos.cafe,
+  photo = photos.street,
 }: {
   title?: string
   text?: string

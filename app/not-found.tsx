@@ -8,7 +8,7 @@ export default function NotFound() {
     <PageHero
       title="That page isn’t here."
       lead="It may have moved with the new website. The homepage has a way to everything."
-      photo={photos.salon}
+      photo={photos.night}
     >
       <Cta href="/">Go to the homepage</Cta>
       <Cta href={whatsapp()} look="glass" icon="whatsapp">

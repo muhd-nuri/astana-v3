@@ -4,7 +4,7 @@ import Link from "next/link"
 
 import { EndCta } from "@/components/blocks"
 import { Cta } from "@/components/cta"
-import { Crop, Device } from "@/components/device"
+import { Device } from "@/components/device"
 import { Icon, type IconName } from "@/components/icon"
 import { PlanCards } from "@/components/plan-cards"
 import { ProductTabs } from "@/components/product-tabs"
@@ -110,35 +110,37 @@ export default function HomePage() {
       />
 
       <section className="hero">
-        <Image
-          className="bg"
-          src={photos.homeShop}
-          alt=""
-          sizes="100vw"
-          preload
-        />
-        <div className="shade" />
+        <div className="hero-photo">
+          <Image
+            className="bg hero-wide"
+            src={photos.heroTill}
+            alt="Astana POS running on an MCBIZ till, with a cash drawer, a scanner and a receipt printer"
+            sizes="(max-width: 1000px) 1px, 100vw"
+            preload
+          />
+          <Image
+            className="hero-narrow"
+            src={photos.heroTillPhone}
+            alt=""
+            sizes="(max-width: 1000px) 100vw, 1px"
+            preload
+          />
+        </div>
         <div className="wrap">
           <div className="hero-text">
-            <h1>Your shop, in good order.</h1>
+            <h1>Free POS that doesn’t limit your growth</h1>
             <p className="lead">
-              Selling, stock, staff and reports in one calm place. Free to
-              start, for any kind of shop in Malaysia.
+              With unlimited staff accounts, a customer database, and direct
+              online ordering — everything you need to handle busy shifts, bring
+              buyers back, and boost sales.
             </p>
             <div className="btns">
               <Cta href={signUp()}>Start free</Cta>
-              <Cta href={whatsapp()} look="glass" icon="whatsapp">
+              <Cta href={whatsapp()} look="light" icon="whatsapp">
                 WhatsApp us
               </Cta>
             </div>
           </div>
-          <Device
-            kind="tablet"
-            screen={screens.tillHomeware}
-            alt="Astana POS till for a homeware shop, with a photo on every product"
-            sizes="(max-width: 1000px) 130vw, 780px"
-            preload
-          />
         </div>
       </section>
 
@@ -154,28 +156,21 @@ export default function HomePage() {
           <h2>A few things worth a closer look.</h2>
           <div className="hl">
             <div className="c7 dk qr">
-              <Image className="bg" src={photos.cafe} alt="" sizes="720px" />
+              <Image
+                className="bg"
+                src={photos.tableQr}
+                alt="A table with a QR code to scan and order"
+                sizes="(max-width: 1000px) 100vw, 1000px"
+              />
               <div className="shade" />
               <div className="tx">
                 <h3>Tables that order for themselves</h3>
                 <p>
-                  Every table gets its own QR. Orders arrive with their add-ons
+                  Every table gets its own QR. Orders arrive with their add‑ons
                   and notes already written.
                 </p>
                 <span className="plan">Every plan</span>
               </div>
-              <Device
-                kind="phone"
-                screen={screens.qrMenu}
-                alt="QR menu with photos"
-                sizes="236px"
-              />
-              <Device
-                kind="phone"
-                screen={screens.qrCart}
-                alt="The customer’s order"
-                sizes="236px"
-              />
             </div>
             <div className="c5">
               <div className="tx">
@@ -186,16 +181,20 @@ export default function HomePage() {
                 </p>
                 <span className="plan">Standard and Pro</span>
               </div>
-              <Crop
-                className="peek"
-                screen={screens.tillBookings}
-                alt="Today’s bookings, with one customer already arrived"
-                x={0.006}
-                y={0.114}
-                width={0.66}
-                ratio={1.886}
-                sizes="960px"
-              />
+              <div className="float">
+                <Image
+                  className="bg"
+                  src={photos.tableSet}
+                  alt=""
+                  sizes="480px"
+                />
+                <Image
+                  className="float-card"
+                  src={screens.cardBookings}
+                  alt="Today’s bookings, with one customer already arrived"
+                  sizes="(max-width: 1000px) 90vw, 420px"
+                />
+              </div>
             </div>
             <div className="c5 dk">
               <div className="tx">
@@ -206,15 +205,12 @@ export default function HomePage() {
                 </p>
                 <span className="plan">Standard and Pro</span>
               </div>
-              <div className="kitchen">
-                <Device
-                  kind="tablet"
-                  screen={screens.kitchenDisplay}
-                  alt="Kitchen display with eight orders"
-                  sizes="620px"
-                  dark
-                />
-              </div>
+              <Image
+                className="flush-card"
+                src={screens.cardKitchen}
+                alt="Four kitchen orders with add-ons, notes and waiting time"
+                sizes="(max-width: 1000px) 90vw, 480px"
+              />
             </div>
             <div className="c7">
               <div className="tx">
@@ -225,16 +221,20 @@ export default function HomePage() {
                 </p>
                 <span className="plan">Standard and Pro</span>
               </div>
-              <Crop
-                className="peek"
-                screen={screens.officeCommission}
-                alt="Commission earned by two staff this month"
-                x={0.196}
-                y={0.5242}
-                width={0.79}
-                ratio={4.158}
-                sizes="1150px"
-              />
+              <div className="float">
+                <Image
+                  className="bg"
+                  src={photos.salonChair}
+                  alt=""
+                  sizes="480px"
+                />
+                <Image
+                  className="float-card"
+                  src={screens.cardCommission}
+                  alt="Commission earned by two staff this month"
+                  sizes="(max-width: 1000px) 90vw, 600px"
+                />
+              </div>
             </div>
             <div className="c4 fact">
               <Icon name="offline" size={34} weight={1.6} />
@@ -254,14 +254,11 @@ export default function HomePage() {
               <span className="plan">Every plan</span>
             </div>
             <div className="c4 card-pic">
-              <Crop
-                screen={screens.officeLoyalty}
+              <Image
+                className="points-card"
+                src={screens.cardPoints}
                 alt="A rewards card with 627 points"
-                x={0.764}
-                y={0.4803}
-                width={0.192}
-                ratio={1.491}
-                sizes="1700px"
+                sizes="(max-width: 1000px) 90vw, 400px"
               />
               <h3>Points people keep</h3>
               <p>A digital card for your regulars, with tiers and rewards.</p>
@@ -275,7 +272,7 @@ export default function HomePage() {
       </section>
 
       <section className="say">
-        <Image className="bg" src={photos.pottery} alt="" sizes="100vw" />
+        <Image className="bg" src={photos.closingTime} alt="" sizes="100vw" />
         <div className="shade" />
         <div className="wrap">
           <div>
@@ -301,10 +298,9 @@ export default function HomePage() {
             <Link href="/industries#shops">
               <Image
                 className="bg"
-                src={photos.boutique}
+                src={photos.bajuKurung}
                 alt=""
                 sizes="(max-width: 1000px) 100vw, 410px"
-                style={{ objectPosition: "56% 40%" }}
               />
               <div>
                 <h3>Shops</h3>
@@ -317,7 +313,7 @@ export default function HomePage() {
             <Link href="/industries#services">
               <Image
                 className="bg"
-                src={photos.salon}
+                src={photos.mechanic}
                 alt=""
                 sizes="(max-width: 1000px) 100vw, 410px"
               />
@@ -332,10 +328,9 @@ export default function HomePage() {
             <Link href="/industries#food">
               <Image
                 className="bg"
-                src={photos.baristas}
+                src={photos.wok}
                 alt=""
                 sizes="(max-width: 1000px) 100vw, 600px"
-                style={{ objectPosition: "46% 50%" }}
               />
               <div>
                 <h3>Food and drinks</h3>
