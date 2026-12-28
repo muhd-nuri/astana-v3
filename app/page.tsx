@@ -115,14 +115,14 @@ export default function HomePage() {
           <Image
             className="bg hero-wide"
             src={photos.heroTill}
-            alt="Astana POS running on an MCBIZ till, with a cash drawer, a scanner and a receipt printer"
+            alt="A smiling cashier behind an MCBIZ till running Astana POS, with a cash drawer, a scanner and a receipt printer"
             sizes="(max-width: 1000px) 1px, 100vw"
             preload
           />
           <Image
             className="hero-narrow"
             src={photos.heroTillPhone}
-            alt="Astana POS running on an MCBIZ till, with a cash drawer, a scanner and a receipt printer"
+            alt="A smiling cashier behind an MCBIZ till running Astana POS, with a cash drawer, a scanner and a receipt printer"
             sizes="(max-width: 1000px) 100vw, 1px"
             preload
           />
