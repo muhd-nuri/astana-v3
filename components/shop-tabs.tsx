@@ -8,6 +8,11 @@ import { screens } from "@/lib/images"
 
 const shops = [
   {
+    label: "Restaurant",
+    screen: screens.tillFood,
+    text: "Tables, add-ons and remarks on the bill, and dishes marked sold out.",
+  },
+  {
     label: "Boutique",
     screen: screens.tillBoutique,
     text: "Sizes and colours as options on one product, with barcode labels you print yourself.",
@@ -37,11 +42,6 @@ const shops = [
     screen: screens.tillHomeware,
     text: "Photos on every tile, so new staff can sell from the first day.",
   },
-  {
-    label: "Restaurant",
-    screen: screens.tillFood,
-    text: "Tables, add-ons and remarks on the bill, and dishes marked sold out.",
-  },
 ]
 
 export function ShopTabs() {
@@ -61,7 +61,7 @@ export function ShopTabs() {
               kind="tablet"
               screen={shop.screen}
               alt={`The Astana POS till set up for a ${shop.label.toLowerCase()}`}
-              sizes="(max-width: 700px) 130vw, 1060px"
+              sizes="(max-width: 700px) 92vw, 930px"
             />
           </div>
           <div className="cap">

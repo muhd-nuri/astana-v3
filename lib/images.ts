@@ -19,6 +19,7 @@ import sell4 from "@/public/images/screens/sell-4.webp"
 import sell5 from "@/public/images/screens/sell-5.webp"
 import eReceipt from "@/public/images/screens/e-receipt.webp"
 import kitchenDisplay from "@/public/images/screens/kitchen-display.webp"
+import officeBookings from "@/public/images/screens/office-bookings.webp"
 import officeCommission from "@/public/images/screens/office-commission.webp"
 import officeCredit from "@/public/images/screens/office-credit.webp"
 import officeDailySales from "@/public/images/screens/office-daily-sales.webp"
@@ -41,6 +42,7 @@ import qrCart from "@/public/images/screens/qr-cart.webp"
 import qrMenu from "@/public/images/screens/qr-menu.webp"
 import queueDisplay from "@/public/images/screens/queue-display.webp"
 import tillBookings from "@/public/images/screens/till-bookings.webp"
+import tillBookingsDay from "@/public/images/screens/till-bookings-day.webp"
 import tillBoutique from "@/public/images/screens/till-boutique.webp"
 import tillCustomers from "@/public/images/screens/till-customers.webp"
 import tillFood from "@/public/images/screens/till-food.webp"
@@ -111,6 +113,7 @@ export const screens = {
   sell5,
   eReceipt,
   kitchenDisplay,
+  officeBookings,
   officeCommission,
   officeCredit,
   officeDailySales,
@@ -133,6 +136,7 @@ export const screens = {
   qrMenu,
   queueDisplay,
   tillBookings,
+  tillBookingsDay,
   tillBoutique,
   tillCustomers,
   tillFood,

@@ -87,6 +87,29 @@ const tabs: {
     ],
   },
   {
+    label: "Booking",
+    icon: "calendar",
+    photo: "friends",
+    text: "Take bookings by table or staff member, with a deposit if you want one.",
+    plan: "Standard and Pro",
+    steps: [
+      {
+        screen: screens.officeBookings,
+        alt: "The day’s bookings on a calendar, table by table",
+        tap: [0.604, 0.82],
+        look: 0.6,
+        hold: 2400,
+      },
+      {
+        screen: screens.tillBookingsDay,
+        alt: "The same bookings on the till, with one customer already arrived",
+        tap: [0.402, 0.594],
+        look: 0.4,
+        hold: 2600,
+      },
+    ],
+  },
+  {
     label: "Inventory",
     icon: "box",
     photo: "stockroom",

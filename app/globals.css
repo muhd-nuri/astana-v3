@@ -779,8 +779,12 @@
     filter: drop-shadow(0 26px 34px rgb(20 50 35 / 0.28));
   }
   .stage .tab {
-    width: min(76%, 930px);
+    width: min(70%, 900px);
     top: 9%;
+  }
+  .stage-plain .tab {
+    top: 50%;
+    transform: translate(-50%, -50%);
   }
   .stage .lap {
     width: min(88%, 1060px);
@@ -1924,6 +1928,16 @@
       left: 8%;
       top: 10%;
       transform: none;
+    }
+    .stage-plain {
+      height: auto;
+      aspect-ratio: 1.36;
+    }
+    .stage-plain .tab {
+      width: 92%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
     }
     .stage .lap {
       width: 150%;
