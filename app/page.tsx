@@ -129,7 +129,7 @@ export default function HomePage() {
         </div>
         <div className="wrap">
           <div className="hero-text">
-            <h1>Free POS that doesn’t limit your growth</h1>
+            <h1>Free POS system that doesn’t limit your growth</h1>
             <p className="lead">
               With unlimited staff accounts, a customer database, and direct
               online ordering — everything you need to handle busy shifts, bring

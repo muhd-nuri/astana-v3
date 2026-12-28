@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   robots: isLiveSite ? undefined : { index: false, follow: false },
   title: {
-    default: "Free POS that doesn’t limit your growth | Astana POS",
+    default: "Free POS system that doesn’t limit your growth | Astana POS",
     template: "%s | Astana POS",
   },
   description:

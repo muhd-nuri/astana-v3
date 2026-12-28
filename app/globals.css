@@ -640,6 +640,7 @@
     max-width: 43%;
   }
   .hero h1 {
+    margin-right: -50px;
     font-size: clamp(40px, 5vw, 74px);
   }
   .hero .lead {
@@ -1749,6 +1750,9 @@
     }
     .hero .wrap {
       padding-block: 0 20px;
+    }
+    .hero h1 {
+      margin-right: 0;
     }
     .hero-text {
       gap: 18px;
