@@ -3,7 +3,7 @@
  *
  * The new back office (app.astanabiz.com) is not live yet. Until
  * NEXT_PUBLIC_APP_URL is set, "Start free" and the plan buttons open WhatsApp
- * and "Log in" opens the old Astana Hub. Set it to https://app.astanabiz.com
+ * and "Log in" opens Astana Hub, the back office of MCBIZ POS (the previous Astana POS). Set it to https://app.astanabiz.com
  * on launch day and every button switches over; no code change is needed.
  */
 const APP_URL = (process.env.NEXT_PUBLIC_APP_URL ?? "").replace(/\/$/, "")

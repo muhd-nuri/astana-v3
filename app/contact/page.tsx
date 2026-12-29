@@ -62,7 +62,7 @@ export default function ContactPage() {
         <div className="wrap">
           <div className="old">
             <div>
-              <h3>Use the old Astana POS?</h3>
+              <h3>Use MCBIZ POS?</h3>
               <p className="mut">
                 Your log in hasn’t moved. Read about{" "}
                 <Link
@@ -70,13 +70,13 @@ export default function ContactPage() {
                   style={{ margin: 0 }}
                   href="/moving"
                 >
-                  moving to the new one
+                  moving to Astana POS
                 </Link>{" "}
                 when you are ready.
               </p>
             </div>
             <Cta href={oldHub} look="light" icon="out">
-              Old Astana POS log in
+              MCBIZ POS log in
             </Cta>
           </div>
         </div>

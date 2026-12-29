@@ -44,8 +44,8 @@ export function SiteFooter() {
             <Link href="/about">About</Link>
             <Link href="/about#partner">Partner</Link>
             <Link href="/contact">Contact</Link>
-            <Link href="/moving">Moving from the old POS</Link>
-            <a href={oldHub}>Old Astana POS log in</a>
+            <Link href="/moving">Moving from MCBIZ POS</Link>
+            <a href={oldHub}>MCBIZ POS log in</a>
           </div>
         </div>
         <div className="legal">

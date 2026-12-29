@@ -8,14 +8,14 @@ import { photos, screens } from "@/lib/images"
 import { appIsLive, oldHub, whatsapp } from "@/lib/links"
 
 export const metadata: Metadata = {
-  title: "Moving from the old Astana POS",
+  title: "Moving from MCBIZ POS",
   description:
-    "Already an Astana merchant? Your old log in still works. See what is new and message us when you want to move.",
+    "Already an Astana merchant? Your MCBIZ POS log in still works. See what is new in Astana POS and message us when you want to move.",
   alternates: { canonical: "/moving" },
 }
 
 const ask = whatsapp(
-  "Hi Astana POS! I use the old Astana POS and would like to ask about moving."
+  "Hi Astana POS! I use MCBIZ POS and would like to ask about moving."
 )
 
 export default function MovingPage() {
@@ -23,7 +23,7 @@ export default function MovingPage() {
     <>
       <PageHero
         title="Already with Astana? Move when it suits you."
-        lead="Your old log in still works. When you want the new Astana POS, message us and we will help you move."
+        lead="The Astana POS you use today is now called MCBIZ POS, and your log in still works. When you want the new Astana POS, message us and we will help you move."
         photo={photos.openingUp}
         position="70% 50%"
       >
@@ -31,7 +31,7 @@ export default function MovingPage() {
           Ask about moving
         </Cta>
         <Cta href={oldHub} look="glass" icon="out">
-          Old Astana POS log in
+          MCBIZ POS log in
         </Cta>
       </PageHero>
 
@@ -75,7 +75,7 @@ export default function MovingPage() {
             </li>
             <li>
               <h3>Pick a day to switch</h3>
-              <p>Keep selling on the old one until the new one is ready.</p>
+              <p>Keep selling on MCBIZ POS until Astana POS is ready.</p>
             </li>
           </ol>
         </div>
@@ -87,7 +87,7 @@ export default function MovingPage() {
           <Faq
             items={[
               {
-                q: "Does my old log in still work?",
+                q: "Does my MCBIZ POS log in still work?",
                 a: (
                   <>
                     Yes. Use the same <a href={oldHub}>Astana Hub log in</a> as
@@ -108,8 +108,8 @@ export default function MovingPage() {
                 ),
               },
               {
-                q: "Is the new one a different app?",
-                a: "Yes. The new till is a separate app for Android tablets and phones, so the old one stays on your device until you are done with it.",
+                q: "Is Astana POS a different app?",
+                a: "Yes. Astana POS is a separate app for Android tablets and phones, so MCBIZ POS stays on your device until you are done with it.",
               },
             ]}
           />
@@ -118,7 +118,7 @@ export default function MovingPage() {
 
       <EndCta
         title="Want a look first?"
-        text="Start a free Lite account beside your old one and try it with a few products."
+        text="Start a free Lite account beside MCBIZ POS and try it with a few products."
       />
     </>
   )

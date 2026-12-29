@@ -428,8 +428,8 @@ export default function HomePage() {
             <div>
               <h3>Already with Astana?</h3>
               <p className="mut">
-                Your old log in still works. We will help you move when you are
-                ready.
+                Your MCBIZ POS log in still works. We will help you move when
+                you are ready.
               </p>
             </div>
             <div className="btns">
@@ -437,7 +437,7 @@ export default function HomePage() {
                 About moving
               </Cta>
               <Cta href={oldHub} look="light" icon="out">
-                Old Astana POS log in
+                MCBIZ POS log in
               </Cta>
             </div>
           </div>
