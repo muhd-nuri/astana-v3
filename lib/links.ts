@@ -1,10 +1,10 @@
 /**
  * Every outside address the site uses.
  *
- * The new back office (app.astanabiz.com) is not live yet. Until
- * NEXT_PUBLIC_APP_URL is set, "Start free" and the plan buttons open WhatsApp
- * and "Log in" opens Astana Hub, the back office of MCBIZ POS (the previous Astana POS). Set it to https://app.astanabiz.com
- * on launch day and every button switches over; no code change is needed.
+ * NEXT_PUBLIC_APP_URL is the new back office, https://app.astanabiz.com. With
+ * it, "Start free" and the plan buttons open sign-up, and "Log in" offers
+ * Astana POS and MCBIZ POS (the previous Astana POS, on Astana Hub). Without
+ * it, the buttons open WhatsApp and "Log in" goes straight to Astana Hub.
  */
 const APP_URL = (process.env.NEXT_PUBLIC_APP_URL ?? "").replace(/\/$/, "")
 const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "601159918214"

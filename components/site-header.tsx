@@ -11,7 +11,7 @@ import { Icon, type IconName } from "@/components/icon"
 import { LiquidGlass } from "@/components/liquid-glass"
 import { brand, photos, screens } from "@/lib/images"
 import { useHeaderTone } from "@/lib/header-tone"
-import { logIn, mcbiz, signUp, town } from "@/lib/links"
+import { appIsLive, logIn, mcbiz, oldHub, signUp, town } from "@/lib/links"
 
 const pages = [
   { label: "Features", href: "/features" },
@@ -68,6 +68,40 @@ function Products() {
               </li>
             ))}
           </ul>
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  )
+}
+
+/** Two products, two log ins. Until the new app is live there is only the old one. */
+function LogIn() {
+  const [open, setOpen] = useState(false)
+  if (!appIsLive)
+    return (
+      <a className="login" href={logIn}>
+        Log in
+      </a>
+    )
+  return (
+    <Popover.Root open={open} onOpenChange={setOpen}>
+      <Popover.Trigger className="login nav-trigger">
+        Log in <Icon name="chevron" size={16} weight={2.2} />
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          className="drop drop-login"
+          align="end"
+          sideOffset={18}
+        >
+          <a href={logIn}>
+            <b>Astana POS</b>
+            <span>The new till and back office</span>
+          </a>
+          <a href={oldHub}>
+            <b>MCBIZ POS</b>
+            <span>Previously called Astana POS</span>
+          </a>
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
@@ -135,9 +169,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="navcta">
-            <a className="login" href={logIn}>
-              Log in
-            </a>
+            <LogIn />
             <Cta href={signUp()} look="small">
               Start free
             </Cta>
@@ -170,7 +202,8 @@ export function SiteHeader() {
               <a href={town} target="_blank" rel="noopener">
                 Astana Town <Icon name="out" size={18} />
               </a>
-              <a href={logIn}>Log in</a>
+              <a href={logIn}>{appIsLive ? "Astana POS log in" : "Log in"}</a>
+              {appIsLive && <a href={oldHub}>MCBIZ POS log in</a>}
             </nav>
             <ul className="menu-soon">
               {soon.map((item) => (
