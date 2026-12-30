@@ -13,6 +13,8 @@ const paths = [
   "/blog",
   "/legal/privacy",
   "/legal/terms",
+  "/legal/mcbiz-pos-privacy",
+  "/legal/mcbiz-pos-terms",
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
