@@ -29,7 +29,7 @@ export default function PrivacyPage() {
           <LegalText file="privacy" />
           <div id="bahasa-melayu" lang="ms" className="translation">
             <h2>Dasar Privasi Astana POS</h2>
-            <p>Tarikh kuat kuasa: {legalDate.ms}.</p>
+            <p>Tarikh berkuat kuasa: {legalDate.ms}.</p>
             <LegalText file="privacy-ms" heading="h3" />
           </div>
           <div style={{ marginTop: 48 }}>
