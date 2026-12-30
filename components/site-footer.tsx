@@ -2,7 +2,15 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { brand } from "@/lib/images"
-import { company, mcbiz, oldHub, town, whatsapp } from "@/lib/links"
+import {
+  appStore,
+  company,
+  googlePlay,
+  mcbiz,
+  oldHub,
+  town,
+  whatsapp,
+} from "@/lib/links"
 
 export function SiteFooter() {
   return (
@@ -24,6 +32,8 @@ export function SiteFooter() {
           <div>
             <h2>Products</h2>
             <Link href="/features">Astana POS</Link>
+            {appStore && <a href={appStore}>Till app on App Store</a>}
+            {googlePlay && <a href={googlePlay}>Till app on Google Play</a>}
             <a href={mcbiz}>Hardware (MCBIZ)</a>
             {["Accounting", "HRM", "Payroll"].map((name) => (
               <span key={name}>

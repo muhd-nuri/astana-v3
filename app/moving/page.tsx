@@ -5,7 +5,7 @@ import { Cta } from "@/components/cta"
 import { Device } from "@/components/device"
 import { Pair } from "@/components/pair"
 import { photos, screens } from "@/lib/images"
-import { appIsLive, oldHub, whatsapp } from "@/lib/links"
+import { appIsLive, appStore, oldHub, whatsapp } from "@/lib/links"
 
 export const metadata: Metadata = {
   title: "Moving from MCBIZ POS",
@@ -109,7 +109,7 @@ export default function MovingPage() {
               },
               {
                 q: "Is Astana POS a different app?",
-                a: "Yes. Astana POS is a separate app for Android tablets and phones, so MCBIZ POS stays on your device until you are done with it.",
+                a: `Yes. Astana POS is a separate app for ${appStore ? "Android, iPad and iPhone" : "Android tablets and phones"}, so MCBIZ POS stays on your device until you are done with it.`,
               },
             ]}
           />

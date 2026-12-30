@@ -11,6 +11,7 @@ import { PlanCards } from "@/components/plan-cards"
 import { ProductTabs } from "@/components/product-tabs"
 import { photos, screens } from "@/lib/images"
 import {
+  appStore,
   company,
   mcbiz,
   oldHub,
@@ -89,7 +90,7 @@ const schema = {
       "@type": "SoftwareApplication",
       name: "Astana POS",
       applicationCategory: "BusinessApplication",
-      operatingSystem: "Android, Web",
+      operatingSystem: appStore ? "Android, iOS, Web" : "Android, Web",
       publisher: { "@id": `${siteUrl}/#company` },
       offers: plans.map((plan) => ({
         "@type": "Offer",

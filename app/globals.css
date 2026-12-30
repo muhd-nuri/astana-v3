@@ -1647,6 +1647,20 @@
     color: #fff;
   }
 
+  .stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 26px;
+    font-size: 16px;
+  }
+  .stores a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+
   /* Privacy, terms */
   .prose {
     max-width: 760px;

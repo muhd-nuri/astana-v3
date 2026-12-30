@@ -3,7 +3,8 @@ import Image, { type StaticImageData } from "next/image"
 import { Cta } from "@/components/cta"
 import { Icon } from "@/components/icon"
 import { photos } from "@/lib/images"
-import { signUp, whatsapp } from "@/lib/links"
+import { StoreLinks } from "@/components/store-links"
+import { appStore, signUp, whatsapp } from "@/lib/links"
 
 /** The top of every page except the homepage. Without a photo it is plain dark. */
 export function PageHero({
@@ -45,7 +46,7 @@ export function PageHero({
 
 export function EndCta({
   title = "Ready when you are.",
-  text = "Create an account, add what you sell, and open the till on an Android tablet or phone.",
+  text = `Create an account, add what you sell, and open the till on an Android ${appStore ? "device, iPad or iPhone" : "tablet or phone"}.`,
   photo = photos.street,
 }: {
   title?: string
@@ -65,6 +66,7 @@ export function EndCta({
             WhatsApp us
           </Cta>
         </div>
+        <StoreLinks />
       </div>
     </section>
   )

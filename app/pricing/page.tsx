@@ -4,7 +4,7 @@ import { Fragment } from "react"
 import { EndCta, Faq, PageHero } from "@/components/blocks"
 import { Icon } from "@/components/icon"
 import { PlanCards } from "@/components/plan-cards"
-import { whatsapp } from "@/lib/links"
+import { appStore, whatsapp } from "@/lib/links"
 import { comparison, plans, type Cell } from "@/lib/plans"
 
 export const metadata: Metadata = {
@@ -57,7 +57,9 @@ const questions = [
   },
   {
     q: "What do I need to run it?",
-    a: "An Android tablet or phone for the till, and any browser for the back office. There is no iPhone or iPad app yet.",
+    a: appStore
+      ? "An Android device, iPad or iPhone for the till, and any browser for the back office."
+      : "An Android tablet or phone for the till, and any browser for the back office. There is no iPhone or iPad app yet.",
   },
 ]
 

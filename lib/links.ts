@@ -38,6 +38,13 @@ export function signUp(plan: Plan = "lite", term: Term = "month"): string {
   )
 }
 
+/**
+ * The till app's store pages, set when each app is live. The site shows the
+ * links and mentions iPhone and iPad only once the address is there.
+ */
+export const appStore = process.env.NEXT_PUBLIC_APP_STORE_URL || ""
+export const googlePlay = process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL || ""
+
 export const oldHub = "https://hub.astanabiz.com/"
 export const logIn = appIsLive ? `${APP_URL}/login` : oldHub
 

@@ -6,8 +6,9 @@ import { Cta } from "@/components/cta"
 import { Device } from "@/components/device"
 import { Icon } from "@/components/icon"
 import { Pair } from "@/components/pair"
+import { StoreLinks } from "@/components/store-links"
 import { photos, screens } from "@/lib/images"
-import { mcbiz, signUp } from "@/lib/links"
+import { appStore, mcbiz, signUp } from "@/lib/links"
 
 export const metadata: Metadata = {
   title: "Features",
@@ -60,7 +61,7 @@ export default function FeaturesPage() {
         <div className="wrap">
           <Pair
             title="Selling at the counter"
-            text="One till app for Android tablets and phones. Dine-in, takeaway and delivery sit side by side."
+            text={`One till app for ${appStore ? "Android, iPad and iPhone" : "Android tablets and phones"}. Dine-in, takeaway and delivery sit side by side.`}
             plan="Every plan. Split bill from Standard"
             points={[
               "Tables that show what is served, not sent or waiting to pay",
@@ -372,9 +373,11 @@ export default function FeaturesPage() {
             <span style={{ flex: "none", marginTop: 4 }}>
               <Icon name="till" size={22} />
             </span>
-            The till runs on Android. The back office opens in any browser.
-            There is no iPhone or iPad app yet.
+            {appStore
+              ? "The till runs on Android, iPad and iPhone. The back office opens in any browser."
+              : "The till runs on Android. The back office opens in any browser. There is no iPhone or iPad app yet."}
           </p>
+          <StoreLinks />
         </div>
       </section>
 
