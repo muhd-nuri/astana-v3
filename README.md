@@ -13,6 +13,7 @@ bun run build
 Copy `.env.local.example` to `.env.local`.
 
 - `NEXT_PUBLIC_APP_URL`: leave empty until the new back office is live. While it is empty, "Start free" and the plan buttons open WhatsApp and "Log in" opens the old Hub. Set it to `https://app.astanabiz.com` and rebuild, and they all switch.
+- `NEXT_PUBLIC_APP_STORE_URL`, `NEXT_PUBLIC_GOOGLE_PLAY_URL`: the till app's store pages. Leave empty until each app is live; the links stay hidden. Setting the App Store one also changes the "no iPhone or iPad app yet" lines. Rebuild after a change.
 - `NEXT_PUBLIC_SITE_URL`: used for the sitemap, canonical links and the picture shown when a link is shared. On any address other than `https://astanabiz.com` the site tells search engines not to list it, so a test site stays out of Google.
 
 ## Where things are
